@@ -1,6 +1,7 @@
 import { GraduationCap } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import { Reveal } from '../Reveal'
+import SectionArt from '../SectionArt'
 import './Education.scss'
 
 export default function Education() {
@@ -8,6 +9,7 @@ export default function Education() {
 
   return (
     <section className="education" id="education">
+      <SectionArt variant="education" />
       <div className="education__inner">
         <Reveal>
           <p className="eyebrow">{t.education.eyebrow}</p>

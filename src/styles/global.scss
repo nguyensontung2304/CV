@@ -1,61 +1,51 @@
 @use 'variables' as *;
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc($nav-h + 18px); }
+body { margin: 0; font-family: $font-body; color: $text; background: $paper; line-height: 1.65; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+body, button, a { -webkit-tap-highlight-color: transparent; }
+img, svg { display: block; max-width: 100%; }
+button, a { font: inherit; }
+button { cursor: pointer; border: 0; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: $font-display; line-height: 1.12; letter-spacing: -0.035em; color: #f5f7ff; }
+p { margin-top: 0; }
+::selection { background: rgba(139, 123, 255, .35); }
+:focus-visible { outline: 2px solid $accent-deep; outline-offset: 4px; }
+#root { min-height: 100vh; overflow: clip; }
+.eyebrow { display: inline-flex; align-items: center; gap: .65rem; color: $accent-deep; font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow::before { content: ''; width: 26px; height: 1px; background: currentColor; }
+section:not(.hero) { position: relative; padding: clamp(4.5rem, 9vw, 7rem) 0; scroll-margin-top: $nav-h; }
+section:not(.hero) h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin: .55rem 0 2rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: $nav-h;
-}
-
-body {
-  font-family: $font-body;
-  color: $text;
-  background: $paper;
-  line-height: 1.6;
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-a {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-ul {
-  list-style: none;
-}
-
-h1,
-h2,
-h3 {
-  font-family: $font-display;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-::selection {
-  background: rgba(46, 196, 182, 0.28);
-}
+/* Shared portfolio surface and interaction polish */
+.about, .projects, .contact { background: $paper !important; }
+.skills, .education { background: $paper-deep !important; }
+.about__inner, .skills__inner, .projects__inner, .education__inner, .contact__inner { position: relative; z-index: 1; }
+.about h2, .skills h2, .projects h2, .education h2, .contact h2 { max-width: 18ch; }
+.about__body, .contact__lead { color: $text-muted !important; }
+.about__body { max-width: 76ch; padding: clamp(1.35rem, 3vw, 2rem); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; background: linear-gradient(145deg, rgba(22,30,48,.75), rgba(14,20,34,.8)); box-shadow: 0 18px 48px rgba(0,0,0,.16); }
+.skill-card, .project-card, .education li, .contact__cards a, .contact__cards div, .contact__form { background: linear-gradient(145deg, rgba(22,30,48,.88), rgba(14,20,34,.94)) !important; border: 1px solid rgba(255,255,255,.085) !important; border-radius: 20px !important; box-shadow: 0 18px 48px rgba(0,0,0,.18) !important; color: $text !important; }
+.skill-card, .project-card, .education li, .contact__cards a { transition: transform .3s $ease, border-color .3s, box-shadow .3s !important; }
+.skill-card:hover, .project-card:hover, .education li:hover, .contact__cards a:hover { transform: translateY(-5px); border-color: rgba(139,123,255,.35) !important; box-shadow: 0 24px 60px rgba(0,0,0,.3), 0 0 24px rgba(139,123,255,.08) !important; }
+.skill-card h3, .project-card h3, .education h3 { color: #f1f3ff !important; }
+.skill-card li { color: #cbd3e4 !important; background: rgba(255,255,255,.045) !important; border-color: rgba(255,255,255,.075) !important; }
+.project-card p, .project-card__bullets { color: $text-muted !important; }
+.project-card__stack li { color: #cbc4ff !important; background: rgba(139,123,255,.12) !important; border: 1px solid rgba(139,123,255,.14); }
+.project-card__links a { color: #eeeaff !important; }
+.education__icon { background: rgba(139,123,255,.14) !important; color: #bdb4ff !important; }
+.contact__cards strong { color: #bdb4ff !important; }
+.contact__cards svg { color: #9b8eff !important; }
+.contact__form label { color: #dce3f1; }
+.contact__form input, .contact__form textarea { color: #edf0fa !important; background: rgba(4,8,16,.55) !important; border-color: rgba(255,255,255,.12) !important; transition: border-color .2s, box-shadow .2s, background .2s; }
+.contact__form input:focus, .contact__form textarea:focus { background: rgba(4,8,16,.8) !important; border-color: #8b7bff !important; box-shadow: 0 0 0 3px rgba(139,123,255,.16) !important; }
+.contact__form button { background: linear-gradient(110deg,#a398ff,#7f6fff) !important; color: #100e20 !important; }
+.contact__form p { color: $text-muted !important; }
+.footer { border-top: 1px solid rgba(255,255,255,.07); background: #080b14 !important; }
+.back-to-top { position: fixed; z-index: 30; right: max(1.25rem, calc((100vw - 1120px)/2)); bottom: 1.25rem; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; color: #f4f2ff; background: rgba(24,27,46,.82); backdrop-filter: blur(12px); box-shadow: 0 10px 28px rgba(0,0,0,.28); transition: transform .2s, background .2s; }
+.back-to-top:hover { transform: translateY(-3px); background: #7564ee; }
+@media(max-width:640px) { .about__body { font-size: 1rem !important; } .project-card { padding: 1.25rem !important; } }

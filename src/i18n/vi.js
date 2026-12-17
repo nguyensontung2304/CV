@@ -8,7 +8,7 @@ export const vi = {
     download: "Tải CV",
   },
   hero: {
-    kicker: "Thực tập sinh Full-Stack Developer",
+    kicker: "Full-Stack Developer",
     name: "Nguyễn Sơn Tùng",
     location: "Đà Nẵng, Việt Nam",
     intro:

@@ -4,6 +4,7 @@ import GithubIcon from '../icons/GithubIcon'
 import { useLanguage } from '../../context/LanguageContext'
 import { profile } from '../../data/profile'
 import { Reveal } from '../Reveal'
+import SectionArt from '../SectionArt'
 import './Contact.scss'
 
 export default function Contact() {
@@ -24,6 +25,7 @@ export default function Contact() {
 
   return (
     <section className="contact" id="contact">
+      <SectionArt variant="contact" />
       <div className="contact__inner">
         <Reveal>
           <p className="eyebrow">{t.contact.eyebrow}</p>

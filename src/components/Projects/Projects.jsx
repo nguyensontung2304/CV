@@ -3,6 +3,7 @@ import GithubIcon from '../icons/GithubIcon'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { Reveal } from '../Reveal'
+import SectionArt from '../SectionArt'
 import './Projects.scss'
 
 export default function Projects() {
@@ -10,6 +11,7 @@ export default function Projects() {
 
   return (
     <section className="projects" id="projects">
+      <SectionArt variant="projects" />
       <div className="projects__inner">
         <Reveal>
           <p className="eyebrow">{t.projects.eyebrow}</p>

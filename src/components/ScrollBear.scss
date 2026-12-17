@@ -1,0 +1,139 @@
+.scroll-bear {
+  position: fixed;
+  z-index: 35;
+  left: 0;
+  bottom: 5px;
+  width: 76px;
+  height: 72px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.scroll-bear__character {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+.scroll-bear__character.is-reversed {
+  transform: scaleX(-1);
+}
+.bear-shadow {
+  fill: rgba(0, 0, 0, 0.3);
+  filter: blur(2px);
+}
+.bear-ear,
+.bear-head,
+.bear-body,
+.bear-arm,
+.bear-leg {
+  fill: #aa7048;
+  stroke: #70472f;
+  stroke-width: 1.5;
+}
+.bear-ear-inner {
+  fill: #d99b79;
+}
+.bear-head {
+  fill: #bc8053;
+  stroke: #754d35;
+}
+.bear-muzzle,
+.bear-belly,
+.bear-foot {
+  fill: #f2d5ac;
+  stroke: #996b4b;
+  stroke-width: 1.2;
+}
+.bear-torso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bear-bob 0.42s ease-in-out infinite alternate;
+}
+.bear-belly {
+  fill: #e9c49a;
+  stroke: none;
+}
+.bear-eye,
+.bear-nose {
+  fill: #30211f;
+}
+.bear-mouth {
+  fill: none;
+  stroke: #56352f;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.bear-cheek {
+  fill: #df9b89;
+  opacity: 0.72;
+}
+.bear-leg,
+.bear-foot,
+.bear-arm {
+  transform-box: fill-box;
+  transform-origin: center 15%;
+}
+.bear-leg--back,
+.bear-foot--back {
+  animation: bear-step-back 0.42s ease-in-out infinite alternate;
+}
+.bear-leg--front,
+.bear-foot--front {
+  animation: bear-step-front 0.42s ease-in-out infinite alternate;
+}
+.bear-arm--left {
+  transform-origin: 75% 15%;
+  animation: bear-arm-back 0.42s ease-in-out infinite alternate;
+}
+.bear-arm--right {
+  transform-origin: 25% 15%;
+  animation: bear-arm-front 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes bear-bob {
+  to {
+    transform: translateY(-2px) rotate(-1deg);
+  }
+}
+@keyframes bear-step-back {
+  to {
+    transform: translate(-2px, -2px) rotate(-16deg);
+  }
+}
+@keyframes bear-step-front {
+  to {
+    transform: translate(2px, -2px) rotate(16deg);
+  }
+}
+@keyframes bear-arm-back {
+  to {
+    transform: rotate(-17deg);
+  }
+}
+@keyframes bear-arm-front {
+  to {
+    transform: rotate(17deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .scroll-bear {
+    width: 58px;
+    height: 56px;
+    bottom: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bear-torso,
+  .bear-leg--back,
+  .bear-leg--front,
+  .bear-foot--back,
+  .bear-foot--front,
+  .bear-arm--left,
+  .bear-arm--right {
+    animation: none;
+  }
+}

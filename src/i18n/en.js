@@ -8,7 +8,7 @@ export const en = {
     download: "Download CV",
   },
   hero: {
-    kicker: "Full-Stack Developer Intern",
+    kicker: "Full-Stack Developer",
     name: "Nguyen Son Tung",
     location: "Da Nang, Vietnam",
     intro:

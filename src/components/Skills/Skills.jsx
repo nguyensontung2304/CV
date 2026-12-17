@@ -2,6 +2,7 @@ import { Code2, Database, Server, Terminal, Wrench } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { Reveal } from '../Reveal'
+import SectionArt from '../SectionArt'
 import './Skills.scss'
 
 const icons = {
@@ -17,6 +18,7 @@ export default function Skills() {
 
   return (
     <section className="skills" id="skills">
+      <SectionArt variant="skills" />
       <div className="skills__inner">
         <Reveal>
           <p className="eyebrow">{t.skills.eyebrow}</p>

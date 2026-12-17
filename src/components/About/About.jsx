@@ -1,5 +1,6 @@
 import { useLanguage } from '../../context/LanguageContext'
 import { Reveal } from '../Reveal'
+import SectionArt from '../SectionArt'
 import './About.scss'
 
 export default function About() {
@@ -7,6 +8,7 @@ export default function About() {
 
   return (
     <section className="about" id="about">
+      <SectionArt variant="about" />
       <div className="about__inner">
         <Reveal>
           <p className="eyebrow">{t.about.eyebrow}</p>

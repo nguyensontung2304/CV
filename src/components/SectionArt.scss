@@ -1,0 +1,58 @@
+.section-art { position: absolute; z-index: 0; top: 1rem; right: max(4%, calc((100vw - 1120px) / 2 + 4px)); width: 190px; height: 170px; pointer-events: none; perspective: 700px; }
+
+/* About: a small orbital model */
+.section-art--about { top: 1.5rem; right: max(5%, calc((100vw - 1120px) / 2 + 26px)); }
+.section-art__planet { position: absolute; top: 49px; left: 69px; width: 59px; height: 59px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #e3ddff, #9080ff 35%, #43349f 78%); box-shadow: inset -10px -8px 14px rgba(17,10,58,.35), 0 0 34px rgba(139,123,255,.28); animation: art-hover 6s ease-in-out infinite; }
+.section-art__ring { position: absolute; top: 43px; left: 29px; width: 142px; height: 67px; border: 1px solid rgba(183,173,255,.55); border-radius: 50%; transform: rotate(-24deg) rotateX(62deg); }
+.section-art__ring--second { top: 51px; left: 41px; width: 116px; height: 54px; border-color: rgba(101,222,207,.45); transform: rotate(38deg) rotateX(65deg); }
+.section-art__moon { position: absolute; top: 37px; right: 32px; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff, #75ded2 55%, #268e91); box-shadow: 0 0 17px rgba(85,214,194,.6); }
+.section-art__star { position: absolute; left: 30px; bottom: 31px; color: #c9c1ff; font-style: normal; text-shadow: 0 0 13px #8b7bff; }
+
+/* Skills: beveled technology tiles */
+.section-art--skills { top: .5rem; right: max(5%, calc((100vw - 1120px) / 2 + 4px)); transform: scale(.9); }
+.section-art__tile { position: absolute; display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid rgba(255,255,255,.28); border-radius: 14px; color: #f5f3ff; font: 700 15px/1 ui-monospace, monospace; backdrop-filter: blur(8px); box-shadow: 8px 12px 22px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.26); transform: rotateX(17deg) rotateY(-23deg) rotateZ(-12deg); animation: art-hover 5.5s ease-in-out infinite; }
+.section-art__tile--one { top: 45px; left: 28px; background: linear-gradient(145deg, #7867ee, #44358e); }
+.section-art__tile--two { top: 20px; left: 94px; width: 62px; height: 62px; color: #062724; font-size: 17px; background: linear-gradient(145deg, #9bf0dd, #39a997); animation-delay: -1.7s; }
+.section-art__tile--three { top: 89px; left: 95px; width: 44px; height: 44px; color: #3a260e; font-size: 12px; background: linear-gradient(145deg, #f3d58a, #bd8241); animation-delay: -3s; }
+.section-art__spark { position: absolute; top: 105px; left: 39px; color: #94e8da; font-size: 17px; font-style: normal; text-shadow: 0 0 12px currentColor; }
+
+/* Projects: layered product browser previews */
+.section-art--projects { top: 1rem; right: max(5%, calc((100vw - 1120px) / 2 + 16px)); width: 205px; height: 164px; transform: rotate(-5deg); }
+.section-art__window { position: absolute; top: 28px; left: 30px; width: 126px; height: 91px; overflow: hidden; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: linear-gradient(145deg, rgba(35,43,69,.98), rgba(17,22,39,.98)); box-shadow: 0 20px 40px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.16); transform: rotateY(-18deg) rotateX(7deg); }
+.section-art__window--back { top: 49px; left: 55px; background: linear-gradient(135deg, #9b6e83, #503d72); transform: rotateY(16deg) rotateX(-8deg) rotateZ(8deg); }
+.section-art__window-bar { height: 17px; display: flex; align-items: center; gap: 4px; padding: 0 7px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.section-art__window-bar i { width: 4px; height: 4px; border-radius: 50%; background: #ee8f85; }
+.section-art__window-bar i:nth-child(2) { background: #f1c66d; }
+.section-art__window-bar i:nth-child(3) { background: #69cfb4; }
+.section-art__window-image { width: 108px; height: 37px; margin: 7px auto 5px; border-radius: 5px; background: linear-gradient(120deg, rgba(244,175,130,.85), rgba(175,123,208,.75) 52%, rgba(103,170,203,.8)); }
+.section-art__window-lines { display: grid; gap: 4px; padding: 0 9px; }
+.section-art__window-lines i { height: 3px; width: 74%; border-radius: 4px; background: rgba(221,226,245,.62); }
+.section-art__window-lines i:nth-child(2) { width: 49%; opacity: .6; }
+.section-art__window-lines i:nth-child(3) { width: 62%; opacity: .4; }
+.section-art__cursor { position: absolute; right: 19px; bottom: 23px; color: #ffd0a0; font-size: 26px; text-shadow: 0 4px 15px rgba(0,0,0,.5); }
+
+/* Education: a floating stack and achievement medal */
+.section-art--education { top: 1rem; right: max(6%, calc((100vw - 1120px) / 2 + 28px)); }
+.section-art__book { position: absolute; left: 48px; width: 91px; height: 24px; border-radius: 5px 8px 8px 5px; border-bottom: 4px solid rgba(10,14,28,.35); box-shadow: 0 10px 17px rgba(0,0,0,.23), inset 0 1px rgba(255,255,255,.3); transform: skewY(-9deg) rotateX(12deg); }
+.section-art__book--bottom { top: 103px; background: linear-gradient(100deg, #337c84, #55c6b5 70%, #a1ecdc); }
+.section-art__book--middle { top: 78px; left: 58px; width: 82px; background: linear-gradient(100deg, #6a52b3, #9e87ed 72%, #c5b5ff); transform: skewY(7deg) rotateX(12deg); }
+.section-art__book--top { top: 53px; left: 43px; width: 99px; background: linear-gradient(100deg, #b36d50, #e8ac72 72%, #f4d29a); transform: skewY(-5deg) rotateX(12deg); }
+.section-art__medal { position: absolute; top: 26px; right: 25px; display: grid; place-items: center; width: 38px; height: 38px; border: 3px solid #f5d486; border-radius: 50%; color: #fff0b7; background: radial-gradient(circle at 32% 27%, #ffe8a0, #c48b39 72%); box-shadow: 0 0 20px rgba(235,188,91,.35), inset 0 1px 4px rgba(255,255,255,.6); }
+.section-art__medal::after { content: ''; position: absolute; top: 32px; width: 22px; height: 24px; background: linear-gradient(90deg, #a45464, #e17c83); clip-path: polygon(0 0,100% 0,80% 100%,50% 78%,20% 100%); z-index: -1; }
+.section-art__medal i { font-style: normal; font-size: 13px; }
+
+/* Contact: a dimensional envelope with a message card */
+.section-art--contact { top: 1.25rem; right: max(6%, calc((100vw - 1120px) / 2 + 28px)); }
+.section-art__envelope { position: absolute; top: 58px; left: 39px; width: 112px; height: 72px; overflow: hidden; border: 1px solid rgba(194,244,234,.55); border-radius: 10px; background: linear-gradient(145deg, #8ae0d0, #399e9d 70%, #287982); box-shadow: 0 18px 36px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.5); transform: rotate(-11deg) rotateY(-16deg); }
+.section-art__envelope-flap { position: absolute; top: -32px; left: 11px; width: 88px; height: 65px; border: 1px solid rgba(222,255,247,.65); background: linear-gradient(145deg, #c0f5e8, #64cdbd); transform: rotate(45deg) skew(-8deg,-8deg); }
+.section-art__envelope-fold { position: absolute; inset: 28px 0 0; background: linear-gradient(145deg, transparent 49%, rgba(19,105,112,.46) 50%), linear-gradient(215deg, transparent 49%, rgba(18,115,116,.38) 50%); }
+.section-art__message { position: absolute; top: 24px; left: 86px; display: grid; align-content: center; gap: 6px; width: 60px; height: 49px; padding: 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 7px; background: linear-gradient(145deg, #f4edff, #b9b0ec); box-shadow: 0 9px 19px rgba(0,0,0,.2); transform: rotate(8deg); }
+.section-art__message i { height: 3px; border-radius: 4px; background: #8879cc; }
+.section-art__message i:nth-child(2) { width: 70%; }
+.section-art__message i:nth-child(3) { width: 85%; opacity: .55; }
+.section-art__mail-spark { position: absolute; top: 32px; right: 17px; color: #ffe2a1; font-style: normal; font-size: 17px; text-shadow: 0 0 13px rgba(255,226,161,.65); }
+
+@keyframes art-hover { 50% { translate: 0 -8px; } }
+@media (max-width: 900px) { .section-art { transform: scale(.76); opacity: .32; } .section-art--projects { transform: scale(.76) rotate(-5deg); } }
+@media (max-width: 620px) { .section-art { display: none; } }
+@media (prefers-reduced-motion: reduce) { .section-art__planet, .section-art__tile { animation: none; } }

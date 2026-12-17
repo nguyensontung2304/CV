@@ -10,7 +10,7 @@ const fade = {
   show: (delay) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 10, delay, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
@@ -21,6 +21,26 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="hero__glow" aria-hidden="true" />
       <div className="hero__grid" aria-hidden="true" />
+      <div className="hero__rubik" aria-hidden="true">
+        <div className="rubik-cube">
+          <span className="rubik-cube__face rubik-cube__face--front"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+          <span className="rubik-cube__face rubik-cube__face--back"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+          <span className="rubik-cube__face rubik-cube__face--right"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+          <span className="rubik-cube__face rubik-cube__face--left"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+          <span className="rubik-cube__face rubik-cube__face--top"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+          <span className="rubik-cube__face rubik-cube__face--bottom"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+        </div>
+      </div>
+      <div className="hero__decorations" aria-hidden="true">
+        <span className="hero-orbit hero-orbit--one" />
+        <span className="hero-orbit hero-orbit--two" />
+        <span className="hero-orb hero-orb--violet" />
+        <span className="hero-orb hero-orb--cyan" />
+        <span className="hero-mini-cube hero-mini-cube--one" />
+        <span className="hero-mini-cube hero-mini-cube--two" />
+        <span className="hero-spark hero-spark--one">✦</span>
+        <span className="hero-spark hero-spark--two">✧</span>
+      </div>
 
       <div className="hero__inner">
         <motion.p
@@ -92,6 +112,9 @@ export default function Hero() {
             {t.hero.download}
           </a>
         </motion.div>
+        <motion.a className="hero__scroll" href="#about" variants={fade} initial="hidden" animate="show" custom={0.68} aria-label="Scroll to about section">
+          <span>{t.nav.about}</span><ArrowDown size={15} />
+        </motion.a>
       </div>
     </section>
   );
